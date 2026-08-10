@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informativa sulla privacy — Tessi</title>
+<meta name="description" content="Informativa sulla privacy di Tessi. Tessere, contatti, scontrini e foto restano sul dispositivo: non esiste alcun server, account o sincronizzazione.">
+<style>
+  /* Nessun font esterno, nessuno script, nessuna risorsa di terze parti.
+     Caricare font o analytics da un dominio altrui significherebbe
+     trasmettere l'IP di chi legge a quel dominio — su una pagina che
+     parla di privacy sarebbe una contraddizione. */
+  :root {
+    --paper:      #e8ecee;
+    --card:       #ffffff;
+    --ink:        #0f1417;
+    --muted:      #58646b;
+    --faint:      #8b969c;
+    --rule:       #cfd8dc;
+    --rule-soft:  #e2e8ea;
+    --verified:   #0e5c58;
+    --absent:     #8f3a1f;
+
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--verified); text-underline-offset: 3px; }
+
+  .wrap {
+    max-width: 47rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* ---------- Intestazione ---------- */
+
+  header {
+    padding: 3rem 0 0;
+  }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h1 {
+    margin: 1.6rem 0 0.5rem;
+    font-size: clamp(1.9rem, 4.6vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .standfirst {
+    margin: 0 0 2.5rem;
+    font-size: 1.13rem;
+    color: var(--muted);
+    max-width: 34em;
+  }
+
+  /* ---------- Il quadro permessi: elemento centrale della pagina ----------
+     Non è un grafico decorativo: sono i quattro permessi realmente
+     dichiarati nell'AndroidManifest.xml dell'app. L'assenza di INTERNET
+     è mostrata come assenza, non nascosta fra i presenti. */
+
+  .board {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .board-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .perm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .perm:last-child { border-bottom: none; }
+
+  .perm-name {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    flex: 1 1 15rem;
+  }
+
+  .perm-state {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .perm-state.yes { color: var(--verified); }
+  .perm-state.no  { color: var(--absent); font-weight: 700; }
+
+  .perm-note {
+    flex: 1 1 100%;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* La riga che porta tutto il peso dell'argomento. */
+  .perm.key {
+    background: #fdf7f4;
+    border-left: 3px solid var(--absent);
+    padding-left: calc(1.15rem - 3px);
+  }
+  .perm.key .perm-name { color: var(--absent); font-weight: 700; }
+
+  .board-foot {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+    margin: 0 0 3rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Sezioni ---------- */
+
+  section {
+    padding-top: 2.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  h2 {
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    margin: 0 0 0.9rem;
+  }
+
+  /* Numerazione: qui l'ordine conta davvero (dal principio tecnico alle
+     conseguenze pratiche ai diritti), quindi il numero informa. */
+  h2::before {
+    content: counter(sec, decimal-leading-zero);
+    counter-increment: sec;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--faint);
+    display: block;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.08em;
+  }
+  main { counter-reset: sec; }
+
+  p { margin: 0 0 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+  li { margin-bottom: 0.45rem; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: #dde3e6;
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.15rem 1.3rem;
+    margin: 1.2rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 400;
+    border-bottom-color: var(--ink);
+  }
+  td:first-child { font-weight: 600; width: 34%; padding-right: 1.2rem; }
+
+  .contact {
+    margin-top: 3rem;
+    padding: 1.5rem 0 0;
+    border-top: 2px solid var(--ink);
+  }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 0.4rem;
+  }
+  .contact-addr {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  footer {
+    padding: 2.5rem 0 3.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--faint);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 32rem) {
+    td:first-child { width: auto; display: block; padding-bottom: 0.2rem; border: none; }
+    td:last-child  { display: block; padding-top: 0; }
+    tr { display: block; border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
+    td { border: none; }
+    thead { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="meta-line">
+    <span>LR Forge — Tessi</span>
+    <span>Aggiornata: 10 agosto 2026</span>
+  </div>
+
+  <h1>Informativa sulla privacy</h1>
+  <p class="standfirst">
+    I tuoi contenuti — tessere, contatti, scontrini, foto — restano sul tuo
+    telefono. Non esiste un server a cui inviarli, né un account a cui
+    associarli. Quello che esce dal dispositivo è una sola cosa, ed è
+    scritto qui sotto senza giri di parole.
+  </p>
+</header>
+
+<main>
+
+  <div class="board">
+    <div class="board-head">
+      <span>Permessi presenti nell'app</span>
+      <span>Manifest fuso</span>
+    </div>
+
+    <div class="perm key">
+      <span class="perm-name">android.permission.INTERNET</span>
+      <span class="perm-state no">non usato dall'app</span>
+      <span class="perm-note">
+        Il codice di Tessi non apre alcuna connessione: non esiste una riga
+        che invii i tuoi dati da qualche parte. Il permesso è però presente
+        nell'app perché lo dichiara la libreria di riconoscimento testo di
+        Google, che lo usa per i propri dati diagnostici — dettagliati al
+        punto 03.
+      </span>
+    </div>
+
+    <div class="perm">
+      <span class="perm-name">android.permission.CAMERA</span>
+      <span class="perm-state yes">richiesto</span>
+      <span class="perm-note">
+        Per inquadrare il codice a barre di una tessera, fotografare uno
+        scontrino o un biglietto da visita.
+      </span>
+    </div>
+
+    <div class="perm">
+      <span class="perm-name">android.permission.POST_NOTIFICATIONS</span>
+      <span class="perm-state yes">richiesto</span>
+      <span class="perm-note">
+        Per avvisarti quando una garanzia si avvicina alla scadenza.
+      </span>
+    </div>
+
+    <div class="perm">
+      <span class="perm-name">android.permission.RECEIVE_BOOT_COMPLETED</span>
+      <span class="perm-state yes">richiesto</span>
+      <span class="perm-note">
+        Per riprogrammare quegli avvisi dopo un riavvio del telefono,
+        così non vadano persi.
+      </span>
+    </div>
+
+    <div class="perm">
+      <span class="perm-name">android.permission.ACCESS_NETWORK_STATE</span>
+      <span class="perm-state yes">presente</span>
+      <span class="perm-note">
+        Anche questo proviene dalla libreria di Google, non dal codice
+        dell'app.
+      </span>
+    </div>
+  </div>
+
+  <p class="board-foot">
+    Questi sono tutti i permessi presenti nell'app. Nessuna posizione,<br>
+    nessun accesso ai contatti del telefono, nessun identificativo pubblicitario.
+  </p>
+
+  <section>
+    <h2>Chi tratta i dati</h2>
+    <p>
+      Tessi è sviluppata e pubblicata da <strong>Luca Cococcioni</strong>,
+      sviluppatore indipendente che opera con il nome <strong>LR Forge</strong>.
+      Ai fini del Regolamento europeo sulla protezione dei dati (GDPR), è
+      il titolare del trattamento — con la precisazione, sostanziale più
+      che formale, che <strong>non riceve né conserva alcun dato</strong>
+      proveniente dalla tua copia dell'app, inclusi i dati diagnostici
+      descritti al punto 03, che vanno a Google e non a lui.
+    </p>
+    <p>
+      Contatto per qualunque questione relativa alla privacy:
+      <a href="mailto:luca@lrforge.dev">luca@lrforge.dev</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Cosa contiene l'app, e dove resta</h2>
+    <p>
+      Tutto quello che inserisci vive in un database sul tuo telefono, nella
+      cartella privata dell'app, insieme alle foto che scatti:
+    </p>
+    <ul>
+      <li><strong>Tessere</strong> — nome, codice a barre, colore, eventuale scadenza, note.</li>
+      <li><strong>Contatti</strong> — nome, azienda, ruolo, telefono, email, sito web, indirizzo, note, più la foto del biglietto da visita.</li>
+      <li><strong>Scontrini</strong> — negozio, data, importo, foto, e le date di garanzia che l'app calcola da questi dati.</li>
+    </ul>
+    <p>
+      Nulla di tutto questo viene trasmesso, sincronizzato o duplicato
+      altrove. Non esiste un server dello sviluppatore, un account, una
+      funzione di condivisione automatica: l'unico modo in cui questi dati
+      escono dal telefono è il backup che esporti tu (punto 04).
+    </p>
+  </section>
+
+  <section>
+    <h2>Il riconoscimento del testo, e l'unica cosa che esce dal telefono</h2>
+    <p>
+      Quando fotografi un biglietto da visita, l'app prova a estrarne
+      <strong>telefono, email e sito web</strong> usando la libreria ML Kit
+      di Google. Gli altri campi (nome, azienda, ruolo, indirizzo) li
+      scrivi tu: il riconoscimento automatico su quei dati sbagliava troppo
+      spesso per essere utile, e si è preferito toglierlo.
+    </p>
+    <p>
+      L'elaborazione avviene <strong>interamente sul dispositivo</strong>:
+      l'app include il modello di riconoscimento al proprio interno, invece
+      di scaricarlo o di appoggiarsi a un servizio remoto.
+      <strong>La foto del biglietto e il testo riconosciuto non lasciano
+      mai il telefono.</strong>
+    </p>
+    <div class="panel">
+      <p>
+        Questa libreria invia però a Google alcuni <strong>dati tecnici di
+        funzionamento</strong>, e non è possibile disattivarli. Nello
+        specifico:
+      </p>
+      <ul>
+        <li>modello del dispositivo, produttore, versione di Android;</li>
+        <li>nome e versione dell'app;</li>
+        <li>un identificativo legato all'installazione, che non identifica
+            né te né il tuo telefono in modo univoco;</li>
+        <li>tempi di elaborazione, formato e risoluzione dell'immagine
+            analizzata;</li>
+        <li>eventi tecnici ed eventuali codici di errore (avvio del
+            riconoscimento, esito, rilascio delle risorse).</li>
+      </ul>
+      <p>
+        Google dichiara che questi dati viaggiano cifrati e non vengono
+        ceduti a terze parti. <strong>Non contengono le tue foto, il testo
+        riconosciuto, né alcun contenuto che hai salvato nell'app.</strong>
+        Sono informazioni sul funzionamento della libreria, non sul tuo
+        biglietto da visita.
+      </p>
+    </div>
+    <p>
+      Il riconoscimento automatico può sbagliare: per questo l'app ti
+      mostra sempre anche il testo grezzo letto dalla foto, e ti lascia
+      correggere ogni campo prima di salvare.
+    </p>
+  </section>
+
+  <section>
+    <h2>Il backup: l'unico modo in cui i dati escono</h2>
+    <div class="panel">
+      <p>
+        Puoi esportare un file di backup <strong>cifrato con una password
+        che scegli tu</strong> (AES-256-GCM). Succede solo quando lo
+        chiedi esplicitamente: non esiste alcun backup automatico o
+        programmato.
+      </p>
+      <p>
+        Da quel momento il file è tuo e sotto la tua responsabilità: puoi
+        tenerlo sul telefono, copiarlo su un computer, caricarlo dove
+        preferisci. Senza la password non è leggibile da nessuno,
+        sviluppatore incluso — e proprio per questo, se la dimentichi,
+        non esiste modo di recuperarne il contenuto.
+      </p>
+    </div>
+    <p>
+      L'app disattiva inoltre il backup automatico di sistema di Android
+      (<code>allowBackup="false"</code>), che altrimenti avrebbe copiato i
+      dati sul tuo spazio Google Drive senza un tuo intervento esplicito.
+      È una scelta deliberata: l'unica copia che esce da questo telefono
+      deve essere quella che decidi tu.
+    </p>
+  </section>
+
+  <section>
+    <h2>Quello che non c'è</h2>
+    <table>
+      <thead>
+        <tr><th>Assente</th><th>Perché è affermabile con certezza</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Account o registrazione</td><td>Non esiste alcuna forma di accesso: l'app funziona dal primo avvio.</td></tr>
+        <tr><td>Server, cloud, sincronizzazione</td><td>Non esiste alcuna infrastruttura dello sviluppatore: nessun server a cui l'app possa parlare.</td></tr>
+        <tr><td>Pubblicità</td><td>Nessuna libreria pubblicitaria inclusa nell'app.</td></tr>
+        <tr><td>Statistiche d'uso o report di crash verso lo sviluppatore</td><td>Nessuna libreria di analisi o di raccolta errori inclusa. La telemetria del punto 03 va a Google, non a chi ha scritto l'app: lo sviluppatore non la riceve né può consultarla.</td></tr>
+        <tr><td>Cessione o vendita dei tuoi contenuti</td><td>Non c'è nulla da cedere: tessere, contatti, scontrini e foto non raggiungono nessuno.</td></tr>
+        <tr><td>Posizione geografica</td><td>Nessun permesso di localizzazione dichiarato.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Una precisazione onesta su Google Play</h2>
+    <p>
+      Quanto sopra riguarda l'app. Il negozio da cui la scarichi è un'altra
+      cosa: <strong>Google raccoglie propri dati</strong> su installazioni,
+      dispositivi e acquisti, secondo la propria informativa sulla privacy
+      e indipendentemente da come è fatta Tessi. Su questo lo sviluppatore
+      non ha né controllo né visibilità, ma tacerlo darebbe un'immagine
+      incompleta.
+    </p>
+  </section>
+
+  <section>
+    <h2>I tuoi diritti</h2>
+    <p>
+      Il GDPR ti riconosce il diritto di accedere ai tuoi dati personali,
+      correggerli, cancellarli, limitarne il trattamento e ottenerne una
+      copia trasferibile. Nel caso di Tessi questi diritti si esercitano
+      direttamente sul dispositivo, senza dover chiedere nulla a nessuno:
+    </p>
+    <ul>
+      <li><strong>Accesso e correzione</strong> — i dati sono tutti visibili e modificabili nell'app.</li>
+      <li><strong>Cancellazione</strong> — elimina le singole voci, oppure disinstalla l'app: i dati vengono rimossi insieme ad essa. Restano solo gli eventuali backup che hai esportato tu, dove li hai messi tu.</li>
+      <li><strong>Portabilità</strong> — la funzione di esportazione produce un file completo dei tuoi dati.</li>
+    </ul>
+    <p>
+      Non è possibile inviare allo sviluppatore una richiesta di accesso o
+      cancellazione relativa ai tuoi contenuti, per la semplice ragione che
+      non li ha mai ricevuti e non saprebbe dove cercarli. Se hai comunque
+      dubbi o domande, l'indirizzo indicato sopra è a disposizione.
+    </p>
+  </section>
+
+  <section>
+    <h2>Minori</h2>
+    <p>
+      Tessi non è rivolta ai minori né raccoglie consapevolmente i loro
+      dati — coerentemente con il fatto che non raccoglie i dati di
+      nessuno.
+    </p>
+  </section>
+
+  <section>
+    <h2>Aggiornamenti di questa informativa</h2>
+    <p>
+      Se una versione futura dell'app cambiasse qualcosa di quanto scritto
+      qui — per esempio introducendo una funzione che richiede l'accesso
+      alla rete — questa pagina verrebbe aggiornata prima della
+      pubblicazione, con una nuova data in cima. Il criterio è semplice:
+      questa pagina deve restare sempre verificabile confrontandola con
+      l'app.
+    </p>
+  </section>
+
+  <div class="contact">
+    <div class="contact-label">Contatto</div>
+    <div class="contact-addr"><a href="mailto:luca@lrforge.dev">luca@lrforge.dev</a></div>
+  </div>
+
+</main>
+
+<footer>
+  LR Forge · Italia<br>
+  Questa pagina non usa cookie, non contiene script e non carica risorse<br>
+  da altri domini: aprirla non comunica nulla a terzi.
+</footer>
+
+</div>
+
+</body>
+</html>
